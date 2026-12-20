@@ -57,7 +57,7 @@
         host_default_layer_37: host_default_layer_37 {
             compatible = "lism,behavior-host";
             #binding-cells = <0>;
-            bindings = <&mkp MB3>, <&kp LC(ENTER)>;
+            bindings = <&mkp MB3>, <&kp LS(ENTER)>;
         };
         host_default_layer_39: host_default_layer_39 {
             compatible = "lism,behavior-host";

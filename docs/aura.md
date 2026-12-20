@@ -18,7 +18,7 @@ the original macros/combos and all Mac encoder directions.
 | Kana thumb tap / hold | Ctrl+Space (English/Japanese candidate) / Ctrl |
 | English thumb tap / hold | Existing LANG2 (Android EISU) / Shift |
 | Bottom-right tap / hold | Alt+D (user verified voice typing) / Ctrl |
-| Middle button | Ctrl+Enter (send/confirm, app dependent) |
+| Middle button (right of the trackball) | Shift+Enter (usually a line break, app dependent) |
 | Paste thumb | Ctrl+V; hold remains Ctrl |
 | Encoder alone | Existing vertical scroll |
 | Hold Enter + encoder | Brightness down/up |
@@ -97,7 +97,7 @@ built, but previously saved Studio keymap overrides can override compiled
 bindings; the normal non-Studio trackball image is the baseline for validation.
 
 Hardware checks still required after flashing: voice typing, English/Japanese,
-Ctrl+Enter in each main app, brightness vs volume, app list vs cycling,
+Shift+Enter in each main app, brightness vs volume, app list vs cycling,
 assistant launch, screenshot, disconnect/reconnect, sleep, cold boot, other
 Bluetooth slots, USB fallback, click combos, and trackball drag/scroll.
 E/R are explicit unresolved functions, not working shortcuts.
