@@ -40,6 +40,7 @@ selection to line end.
 | E | Reserved for recenter; silent until its XR shortcut is verified |
 | R | Reserved for Quick Settings; silent until its XR shortcut is verified |
 | T | Meta+/: shortcut helper |
+| S | Meta+I: open the Settings app (Android standard; AURA device test pending) |
 | D | Meta+Tab: recent-app overview candidate (same position as Mac F3) |
 | G | Meta+Ctrl+S: Android screenshot shortcut candidate |
 | Z | Consumer AC Back |
@@ -47,7 +48,7 @@ selection to line end.
 | Y / U / I / O | Close tab / previous tab / reload / next tab |
 | K / M / comma / period | Find / undo / select all / select to line end |
 | V / B | Play-pause / mute |
-| S / F / H / N / second lower-left key | Silent: former Mac-only actions not assigned on AURA |
+| F / H / N / second lower-left key | Silent: former Mac-only actions not assigned on AURA |
 | Other keys | Existing bindings and positions |
 
 Voice typing inserts text into the focused input; the assistant key starts an
@@ -55,6 +56,16 @@ AI interaction. They are deliberately separate. The assistant key does not
 hardcode Gemini or ChatGPT. Which app opens is an Android-side setting and must
 be checked on the actual AURA. Standard Android keys above remain subject to
 the AURA firmware's handling.
+
+The user has verified that Enter+W opens ChatGPT with ChatGPT selected as the
+device's default assistant. Enter+S sends the standard Android Meta+I Settings
+shortcut; its implementation is documented in AOSP
+`services/core/java/com/android/server/input/InputGestureManager.java` and
+`services/core/java/com/android/server/policy/PhoneWindowManager.java`.
+This adds the Settings app separately from the still-reserved Quick Settings key.
+Recenter, Tidy Up, Quick Settings, and lens tint are not implemented until their
+actual AURA commands are identified. Hold Enter + encoder changes display
+brightness, not lens tint. Hold Space + encoder retains its original binding.
 
 The XREAL manual describes separate spatial and normal F-key modes. It does not
 publish the HID output for recenter/Quick Settings, so sending ordinary F6/F7 is

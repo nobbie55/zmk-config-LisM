@@ -117,7 +117,7 @@
         host_layer_1_11: host_layer_1_11 {
             compatible = "lism,behavior-host";
             #binding-cells = <0>;
-            bindings = <&kp LC(LEFT)>, <&none>;
+            bindings = <&kp LC(LEFT)>, <&kp LG(I)>;
         };
         host_layer_1_12: host_layer_1_12 {
             compatible = "lism,behavior-host";
