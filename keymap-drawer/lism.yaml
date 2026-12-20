@@ -24,7 +24,7 @@ layers:
   - Z
   - X
   - C
-  - {t: V, h: '&app_switcher_hold'}
+  - '&host_default_layer_23'
   - B
   - N
   - M
@@ -32,48 +32,48 @@ layers:
   - {t: PERIOD, h: Device Layer}
   - /
   - {t: F5, h: LEFT ALT}
-  - {t: Gui+V, h: LEFT CONTROL}
+  - '&host_default_layer_31'
   - {t: LANG2, h: LEFT SHIFT}
-  - {t: LANGUAGE 1, h: LEFT COMMAND}
+  - '&host_default_layer_33'
   - BS
   - {t: SPACE, h: Number Layer}
   - {t: ENTER, h: shortcut}
-  - '&mkp MB3'
+  - '&host_default_layer_37'
   - {t: ESC, h: LEFT ALT}
-  - {t: F18, h: LEFT COMMAND}
+  - '&host_default_layer_39'
   shortcut:
+  - '&host_layer_1_0'
+  - '&host_layer_1_1'
+  - '&host_layer_1_2'
+  - '&host_layer_1_3'
+  - '&host_layer_1_4'
+  - '&host_layer_1_5'
+  - '&host_layer_1_6'
+  - '&host_layer_1_7'
+  - '&host_layer_1_8'
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - Gui+W
-  - Gui+AltGr+LEFT ARROW
-  - Gui+R
-  - Alt+Gui+RIGHT ARROW
-  - {t: ▽, type: trans}
-  - '&mkp MB5'
-  - Ctl+←
-  - F3
-  - Ctl+→
-  - Sft+Gui+4
-  - Gui+Ctl+Q
-  - Gui+[
-  - Gui+F
-  - Gui+]
+  - '&host_layer_1_10'
+  - '&host_layer_1_11'
+  - '&host_layer_1_12'
+  - '&host_layer_1_13'
+  - '&host_layer_1_14'
+  - '&host_layer_1_15'
+  - '&host_layer_1_16'
+  - '&host_layer_1_17'
+  - '&host_layer_1_18'
   - '['
-  - '&mkp MB4'
+  - '&host_layer_1_20'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - Gui+Q
-  - Gui+Z
-  - Gui+A
-  - Sft+Gui+→
+  - '&host_layer_1_23'
+  - '&host_layer_1_24'
+  - '&host_layer_1_25'
+  - '&host_layer_1_26'
+  - '&host_layer_1_27'
+  - '&host_layer_1_28'
   - ']'
   - {t: ▽, type: trans}
-  - Alt+Gui+V
+  - '&host_layer_1_31'
   - '&pw3'
   - '&pw2'
   - '&pw1'
