@@ -9,6 +9,12 @@ on:
       - 'config/**'
       - 'snippets/**'
       - 'build.yaml'
+      - 'src/**'
+      - 'dts/**'
+      - 'tests/**'
+      - 'zephyr/module.yml'
+      - 'CMakeLists.txt'
+      - 'Kconfig'
   pull_request:
     paths:
       - '.github/workflows/build.yml'
@@ -16,7 +22,20 @@ on:
       - 'config/**'
       - 'snippets/**'
       - 'build.yaml'
+      - 'src/**'
+      - 'dts/**'
+      - 'tests/**'
+      - 'zephyr/module.yml'
+      - 'CMakeLists.txt'
+      - 'Kconfig'
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify host routing and unchanged Mac bindings
+        run: python3 -m unittest discover -s tests -v
   build:
+    needs: verify
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3.0

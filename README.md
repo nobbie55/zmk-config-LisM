@@ -1,5 +1,8 @@
 # LisM キーボード ファームウェア
 
+Bluetooth番号2専用のAURA配列、Mac用配列の維持、再接続時の動作と確認待ちの機能は
+[AURA用設定](docs/aura.md)を参照してください。
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 自作キーボード LisM のファームウェアです。

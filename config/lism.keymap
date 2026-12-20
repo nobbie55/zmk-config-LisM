@@ -5,6 +5,7 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
+#include "lism-aura.dtsi"
 
 &mt {
     tapping-term-ms = <300>;
@@ -131,8 +132,8 @@
             bindings = <
 &kp Q            &kp W                   &kp E                 &kp R                        &kp T                                      &kp Y           &kp U     &kp I             &kp O         &kp P
 &kp A            &kp S                   &kp D                 &kp F                        &kp G                                      &kp H           &kp J     &kp K             &kp L         &kp MINUS
-&kp Z            &kp X                   &kp C                 &app_ht 0 V                  &kp B                                      &kp N           &kp M     &lt 5 COMMA       &lt 3 PERIOD  &kp SLASH
-&mt LEFT_ALT F5  &mt LEFT_CONTROL RG(V)  &mt LEFT_SHIFT LANG2  &mt LEFT_COMMAND LANGUAGE_1  &kp BACKSPACE  &lt 2 SPACE    &lt 1 ENTER  &mkp MB3  &mt LEFT_ALT ESC  &mt LEFT_COMMAND F18
+&kp Z            &kp X                   &kp C                 &host_default_layer_23                  &kp B                                      &kp N           &kp M     &lt 5 COMMA       &lt 3 PERIOD  &kp SLASH
+&mt LEFT_ALT F5  &host_default_layer_31  &mt LEFT_SHIFT LANG2  &host_default_layer_33  &kp BACKSPACE  &lt 2 SPACE    &lt 1 ENTER  &host_default_layer_37  &mt LEFT_ALT ESC  &host_default_layer_39
             >;
 
             sensor-bindings = <&encoder_msc SCRL_UP SCRL_DOWN>;
@@ -141,13 +142,13 @@
         layer_1 {
             display-name = "shortcut";
             bindings = <
-&trans    &trans         &trans  &trans         &trans                                       &kp LG(W)      &kp RG(RA(LEFT_ARROW))  &kp RG(R)  &kp LA(LG(RIGHT_ARROW))  &trans
-&mkp MB5  &kp LC(LEFT)   &kp F3  &kp LC(RIGHT)  &kp LS(LG(NUMBER_4))                         &kp LG(LC(Q))  &kp LG(LEFT_BRACKET)    &kp LG(F)  &kp LG(RIGHT_BRACKET)    &kp LEFT_BRACKET
-&mkp MB4  &trans         &trans  &trans         &trans                                       &kp LG(Q)      &kp LG(Z)               &kp LG(A)  &kp LS(LG(RIGHT))        &kp RIGHT_BRACKET
-&trans    &kp LA(LG(V))  &pw3    &pw2           &pw1                  &kaggikakko    &trans  &kp AT_SIGN  &kp TAB  &kp HASH
+&host_layer_1_0    &host_layer_1_1         &host_layer_1_2  &host_layer_1_3         &host_layer_1_4                                       &host_layer_1_5      &host_layer_1_6  &host_layer_1_7  &host_layer_1_8  &trans
+&host_layer_1_10  &host_layer_1_11   &host_layer_1_12  &host_layer_1_13  &host_layer_1_14                         &host_layer_1_15  &host_layer_1_16    &host_layer_1_17  &host_layer_1_18    &kp LEFT_BRACKET
+&host_layer_1_20  &trans         &trans  &host_layer_1_23         &host_layer_1_24                                       &host_layer_1_25      &host_layer_1_26               &host_layer_1_27  &host_layer_1_28        &kp RIGHT_BRACKET
+&trans    &host_layer_1_31  &pw3    &pw2           &pw1                  &kaggikakko    &trans  &kp AT_SIGN  &kp TAB  &kp HASH
             >;
 
-            sensor-bindings = <&inc_dec_kp LA(LG(LEFT)) LA(LG(RIGHT_ARROW))>;
+            sensor-bindings = <&host_shortcut_encoder>;
         };
 
         layer_2 {

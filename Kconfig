@@ -1,0 +1,9 @@
+config LISM_AURA_PROFILE
+    int "Bluetooth profile that uses the AURA bindings"
+    range 0 4
+    default 2
+
+config LISM_HOST_MAX_ACTIVE
+    int "Maximum simultaneous host-routed behavior presses"
+    range 40 128
+    default 64

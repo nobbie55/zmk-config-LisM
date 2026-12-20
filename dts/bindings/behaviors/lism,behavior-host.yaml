@@ -1,0 +1,8 @@
+description: Choose Mac or AURA bindings from the actual output endpoint on each press
+compatible: "lism,behavior-host"
+include: zero_param.yaml
+properties:
+  bindings:
+    type: phandle-array
+    required: true
+    description: Exactly two bindings, in Mac then AURA order

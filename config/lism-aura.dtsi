@@ -1,0 +1,208 @@
+/* SPDX-License-Identifier: MIT
+ * Each host binding lists the unchanged Mac behavior first, BLE:2 second.
+ * This is a routing rule, not a toggled or persisted AURA layer.
+ */
+#define LISM_AURA_ASSISTANT ZMK_HID_USAGE(HID_USAGE_CONSUMER, 0x01CB)
+
+/* These two XR-only output codes are not published in the XREAL manual.
+ * Leave them silent until verified on the device; do not pretend F6/F7 work.
+ * Override either macro before including this file once confirmed.
+ */
+#ifndef LISM_AURA_RECENTER_BINDING
+#define LISM_AURA_RECENTER_BINDING &none
+#endif
+#ifndef LISM_AURA_QUICK_SETTINGS_BINDING
+#define LISM_AURA_QUICK_SETTINGS_BINDING &none
+#endif
+
+/ {
+    macros {
+        aura_app_switcher_hold: aura_app_switcher_hold {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press>, <&mo 6 &kp LEFT_ALT>,
+                       <&macro_pause_for_release>,
+                       <&macro_release>, <&mo 6 &kp LEFT_ALT>;
+        };
+    };
+    behaviors {
+        aura_app_ht: aura_app_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <300>;
+            flavor = "balanced";
+            bindings = <&aura_app_switcher_hold>, <&kp>;
+        };
+        host_shortcut_encoder: host_shortcut_encoder {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&host_encoder_cw>, <&host_encoder_ccw>;
+            tap-ms = <5>;
+        };
+        host_default_layer_23: host_default_layer_23 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&app_ht 0 V>, <&aura_app_ht 0 V>;
+        };
+        host_default_layer_31: host_default_layer_31 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&mt LEFT_CONTROL RG(V)>, <&mt LEFT_CONTROL LC(V)>;
+        };
+        host_default_layer_33: host_default_layer_33 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&mt LEFT_COMMAND LANGUAGE_1>, <&mt LEFT_CONTROL LC(SPACE)>;
+        };
+        host_default_layer_37: host_default_layer_37 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&mkp MB3>, <&kp LC(ENTER)>;
+        };
+        host_default_layer_39: host_default_layer_39 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&mt LEFT_COMMAND F18>, <&mt LEFT_CONTROL LA(D)>;
+        };
+        host_layer_1_0: host_layer_1_0 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&trans>, <&kp LEFT_GUI>;
+        };
+        host_layer_1_1: host_layer_1_1 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&trans>, <&kp LISM_AURA_ASSISTANT>;
+        };
+        host_layer_1_2: host_layer_1_2 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&trans>, <LISM_AURA_RECENTER_BINDING>;
+        };
+        host_layer_1_3: host_layer_1_3 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&trans>, <LISM_AURA_QUICK_SETTINGS_BINDING>;
+        };
+        host_layer_1_4: host_layer_1_4 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&trans>, <&kp LG(SLASH)>;
+        };
+        host_layer_1_5: host_layer_1_5 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LG(W)>, <&kp LC(W)>;
+        };
+        host_layer_1_6: host_layer_1_6 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp RG(RA(LEFT_ARROW))>, <&kp LS(LC(TAB))>;
+        };
+        host_layer_1_7: host_layer_1_7 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp RG(R)>, <&kp LC(R)>;
+        };
+        host_layer_1_8: host_layer_1_8 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LA(LG(RIGHT_ARROW))>, <&kp LC(TAB)>;
+        };
+        host_layer_1_10: host_layer_1_10 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&mkp MB5>, <&kp LA(RIGHT_ARROW)>;
+        };
+        host_layer_1_11: host_layer_1_11 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LC(LEFT)>, <&none>;
+        };
+        host_layer_1_12: host_layer_1_12 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp F3>, <&kp LG(TAB)>;
+        };
+        host_layer_1_13: host_layer_1_13 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LC(RIGHT)>, <&none>;
+        };
+        host_layer_1_14: host_layer_1_14 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LS(LG(NUMBER_4))>, <&kp LG(LC(S))>;
+        };
+        host_layer_1_15: host_layer_1_15 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LG(LC(Q))>, <&none>;
+        };
+        host_layer_1_16: host_layer_1_16 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LG(LEFT_BRACKET)>, <&kp LA(LEFT_ARROW)>;
+        };
+        host_layer_1_17: host_layer_1_17 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LG(F)>, <&kp LC(F)>;
+        };
+        host_layer_1_18: host_layer_1_18 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LG(RIGHT_BRACKET)>, <&kp LA(RIGHT_ARROW)>;
+        };
+        host_layer_1_20: host_layer_1_20 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&mkp MB4>, <&kp C_AC_BACK>;
+        };
+        host_layer_1_23: host_layer_1_23 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&trans>, <&kp C_PLAY_PAUSE>;
+        };
+        host_layer_1_24: host_layer_1_24 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&trans>, <&kp C_MUTE>;
+        };
+        host_layer_1_25: host_layer_1_25 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LG(Q)>, <&none>;
+        };
+        host_layer_1_26: host_layer_1_26 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LG(Z)>, <&kp LC(Z)>;
+        };
+        host_layer_1_27: host_layer_1_27 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LG(A)>, <&kp LC(A)>;
+        };
+        host_layer_1_28: host_layer_1_28 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LS(LG(RIGHT))>, <&kp LS(END)>;
+        };
+        host_layer_1_31: host_layer_1_31 {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LA(LG(V))>, <&none>;
+        };
+        host_encoder_cw: host_encoder_cw {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LA(LG(LEFT))>, <&kp C_BRI_DN>;
+        };
+        host_encoder_ccw: host_encoder_ccw {
+            compatible = "lism,behavior-host";
+            #binding-cells = <0>;
+            bindings = <&kp LA(LG(RIGHT_ARROW))>, <&kp C_BRI_UP>;
+        };
+    };
+};
