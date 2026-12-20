@@ -37,7 +37,7 @@ selection to line end.
 | --- | --- |
 | Q | Meta: app launcher |
 | W | Consumer Assistant usage 0x01CB: invoke the configured assistant |
-| E | Reserved for recenter; silent until its XR shortcut is verified |
+| E | Meta+R: recenter (user-reported AURA shortcut; device test pending) |
 | R | Reserved for Quick Settings; silent until its XR shortcut is verified |
 | T | Meta+/: shortcut helper |
 | S | Meta+I: open the Settings app (Android standard; AURA device test pending) |
@@ -63,15 +63,18 @@ shortcut; its implementation is documented in AOSP
 `services/core/java/com/android/server/input/InputGestureManager.java` and
 `services/core/java/com/android/server/policy/PhoneWindowManager.java`.
 This adds the Settings app separately from the still-reserved Quick Settings key.
-Recenter, Tidy Up, Quick Settings, and lens tint are not implemented until their
+The user found Search/Meta+R for recenter in the AURA shortcut list. Enter+E
+now sends this chord; test the recenter action on AURA after flashing.
+Tidy Up, Quick Settings, and lens tint are not implemented until their
 actual AURA commands are identified. Hold Enter + encoder changes display
 brightness, not lens tint. Hold Space + encoder retains its original binding.
 
 The XREAL manual describes separate spatial and normal F-key modes. It does not
-publish the HID output for recenter/Quick Settings, so sending ordinary F6/F7 is
-not presented as an implementation. Once verified, define
-`LISM_AURA_RECENTER_BINDING` and/or `LISM_AURA_QUICK_SETTINGS_BINDING` before the
-`lism-aura.dtsi` include. No change to the host router or Mac branch is required.
+publish the HID output for its spatial F6/F7 keys. Recenter uses the separately
+identified Meta+R chord instead of ordinary F6. Quick Settings remains silent.
+Define `LISM_AURA_RECENTER_BINDING` and/or `LISM_AURA_QUICK_SETTINGS_BINDING`
+before the `lism-aura.dtsi` include to override their bindings. No change to the
+host router or Mac branch is required.
 
 ## Reconnect and power cycle
 

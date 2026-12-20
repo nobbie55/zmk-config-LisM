@@ -4,12 +4,12 @@
  */
 #define LISM_AURA_ASSISTANT ZMK_HID_USAGE(HID_USAGE_CONSUMER, 0x01CB)
 
-/* These two XR-only output codes are not published in the XREAL manual.
- * Leave them silent until verified on the device; do not pretend F6/F7 work.
- * Override either macro before including this file once confirmed.
+/* The user found Search/Meta+R for recenter in the AURA shortcut list.
+ * Keep Quick Settings silent until its actual shortcut is identified.
+ * Either binding can be overridden before including this file.
  */
 #ifndef LISM_AURA_RECENTER_BINDING
-#define LISM_AURA_RECENTER_BINDING &none
+#define LISM_AURA_RECENTER_BINDING &kp LG(R)
 #endif
 #ifndef LISM_AURA_QUICK_SETTINGS_BINDING
 #define LISM_AURA_QUICK_SETTINGS_BINDING &none
